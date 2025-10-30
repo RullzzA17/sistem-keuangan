@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CV KAWUNG ARENGA MAJALENGKA — Sistem Keuangan & Stok (Final)</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- SheetJS -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- html2pdf -->
+    <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+
+    <style>
+      :root {
+        --brand: #f97316;
+        --bg: #f5f7fb;
+        --card: #fff;
+        --muted: #6b7280;
+      }
+      [data-theme="dark"] {
+        --bg: #071020;
+        --card: #071224;
+        --muted: #9aa3b2;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background: linear-gradient(180deg, var(--bg), #e9eef8);
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        color: #081229;
+        margin: 0;
+        transition: background 0.22s, color 0.22s;
+        padding-top: 72px; /* space for fixed navbar */
+      }
+      nav.navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1030;
+        background: linear-gradient(90deg, var(--brand), #d97706);
+        box-shadow: 0 6px 24px rgba(2, 6, 23, 0.12);
+      }
+      .navbar-brand {
+        font-weight: 700;
+      }
+      .card {
+        background: var(--card);
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+        transition: transform 0.08s linear;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+      }
+      .small-muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .btn-brand {
+        background: var(--brand);
+        color: #fff;
+        border-radius: 8px;
+      }
+      .nota-print {
+        width: 800px;
+        padding: 18px;
+        background: var(--card);
+        color: inherit;
+        font-family: Arial, Helvetica, sans-serif;
+        border-radius: 8px;
+      }
+      .nota-logo {
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        padding: 6px;
+        border-radius: 6px;
+        background: #fff;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        margin: 24px 0;
+        font-size: 0.85rem;
+      }
+      /* transitions for page change */
+      .page {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+        display: none;
+      }
+      .page.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .table-no-margin th,
+      .table-no-margin td {
+        padding: 0.45rem 0.6rem;
+        vertical-align: middle;
+      }
+      @media (max-width: 900px) {
+        .nota-print {
+          width: 100%;
+        }
+      }
+      .btn-sm {
+        border-radius: 8px;
+      }
+      .form-control-sm {
+        border-radius: 8px;
+      }
+    </style>
+  </head>
+  <body data-theme="light">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand text-white" href="#"
+          >CV KAWUNG ARENGA MAJALENGKA</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMain"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+            <li class="nav-item">
+              <a
+                class="nav-link active text-white"
+                href="#"
+                data-page="dashboard"
+                >Dashboard</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#" data-page="stok">Stok</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#" data-page="pembelian"
+                >Pembelian</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#" data-page="penjualan"
+                >Penjualan</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#" data-page="kasharian"
+                >Kas Harian</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#" data-page="biaya"
+                >Biaya Lain</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-white" href="#" data-page="laporan"
+                >Laporan</a
+              >
+            </li>
+            <li class="nav-item ms-3">
+              <div class="form-check form-switch text-white">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="toggleTheme"
+                />
+                <label
+                  class="form-check-label small text-white"
+                  for="toggleTheme"
+                  >Dark</label
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page active">
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="card p-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-0">Dashboard</h5>
+                  <div class="small-muted">Ringkasan & grafik arus kas</div>
+                </div>
+                <div class="small-muted">Data tersimpan di browser</div>
+              </div>
+
+              <div class="row mt-3 g-3">
+                <div class="col-md-3">
+                  <div class="card p-3 text-center">
+                    <small class="small-muted">Pemasukan</small>
+                    <div id="dashPemasukan" class="h5">Rp 0</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card p-3 text-center">
+                    <small class="small-muted">Pengeluaran</small>
+                    <div id="dashPengeluaran" class="h5">Rp 0</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card p-3 text-center">
+                    <small class="small-muted">Saldo</small>
+                    <div id="dashSaldo" class="h5">Rp 0</div>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <div class="card p-3 text-center">
+                    <small class="small-muted">Total Stok</small>
+                    <div id="dashStok" class="h5">0</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-lg-6">
+                  <h6>Penjualan (5 terakhir)</h6>
+                  <div id="miniPenjualan" class="small-muted">Belum ada</div>
+                </div>
+                <div class="col-lg-6">
+                  <h6>Pembelian (5 terakhir)</h6>
+                  <div id="miniPembelian" class="small-muted">Belum ada</div>
+                </div>
+              </div>
+
+              <div class="row mt-3">
+                <div class="col-12">
+                  <canvas id="chartCash" height="90"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STOK -->
+      <section id="page-stok" class="page">
+        <div class="card p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h5>Stok Barang</h5>
+              <div class="small-muted">Tambah / edit / hapus barang</div>
+            </div>
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-sm btn-outline-secondary"
+                id="btnExportMaster"
+              >
+                Export Excel
+              </button>
+              <button class="btn btn-sm btn-brand" id="btnAddMaster">
+                Tambah Barang
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive mt-3">
+            <table class="table table-sm" id="tblMaster">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>SKU</th>
+                  <th>Nama</th>
+                  <th>Satuan</th>
+                  <th>Stok</th>
+                  <th>Harga Beli</th>
+                  <th>Harga Jual</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PEMBELIAN -->
+      <section id="page-pembelian" class="page">
+        <div class="card p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h5>Pembelian</h5>
+              <div class="small-muted">Input pembelian — stok bertambah</div>
+            </div>
+            <div>
+              <button class="btn btn-sm btn-secondary" id="btnResetPembelian">
+                Reset
+              </button>
+              <button class="btn btn-sm btn-primary" id="btnAddPembelianRow">
+                + Barang
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-2 mt-3 align-items-end">
+            <div class="col-auto">
+              <label class="form-label small">Tanggal</label
+              ><input type="date" id="pembelianTanggal" class="form-control" />
+            </div>
+            <div class="col">
+              <label class="form-label small">Supplier</label
+              ><input
+                id="pembelianSupplier"
+                class="form-control"
+                placeholder="opsional"
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive mt-2">
+            <table class="table table-sm table-no-margin" id="pembelianInput">
+              <thead class="table-light">
+                <tr>
+                  <th>Master</th>
+                  <th>Nama</th>
+                  <th>Jumlah</th>
+                  <th>Satuan</th>
+                  <th>Harga</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5" class="text-end">
+                    <strong>Total Pembelian</strong>
+                  </td>
+                  <td id="pembelianTotal">Rp 0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="mt-2">
+            <button class="btn btn-success" id="btnSavePembelian">
+              Simpan Pembelian
+            </button>
+          </div>
+        </div>
+
+        <div class="card p-3">
+          <h5>Daftar Pembelian</h5>
+          <div class="table-responsive">
+            <table class="table table-sm" id="listPembelian">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tanggal</th>
+                  <th>Supplier</th>
+                  <th>Item</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENJUALAN -->
+      <section id="page-penjualan" class="page">
+        <div class="card p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h5>Penjualan</h5>
+              <div class="small-muted">Input penjualan — stok berkurang</div>
+            </div>
+            <div>
+              <button class="btn btn-sm btn-secondary" id="btnResetPenjualan">
+                Reset
+              </button>
+              <button class="btn btn-sm btn-primary" id="btnAddPenjualanRow">
+                + Barang
+              </button>
+            </div>
+          </div>
+
+          <div class="row g-2 mt-3 align-items-end">
+            <div class="col-auto">
+              <label class="form-label small">Tanggal</label
+              ><input type="date" id="penjualanTanggal" class="form-control" />
+            </div>
+            <div class="col">
+              <label class="form-label small">Nama Pembeli</label
+              ><input
+                id="penjualanPelanggan"
+                class="form-control"
+                placeholder="opsional"
+              />
+            </div>
+          </div>
+
+          <div class="table-responsive mt-2">
+            <table class="table table-sm table-no-margin" id="penjualanInput">
+              <thead class="table-light">
+                <tr>
+                  <th>Master</th>
+                  <th>Nama</th>
+                  <th>Jumlah</th>
+                  <th>Satuan</th>
+                  <th>Harga</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5" class="text-end">
+                    <strong>Total Penjualan</strong>
+                  </td>
+                  <td id="penjualanTotal">Rp 0</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="mt-2 d-flex gap-2">
+            <button class="btn btn-success" id="btnSavePenjualan">
+              Simpan Penjualan
+            </button>
+            <button class="btn btn-outline-primary" id="btnRefreshLists">
+              Refresh Lists
+            </button>
+          </div>
+        </div>
+
+        <div class="card p-3">
+          <h5>Daftar Penjualan</h5>
+          <div class="table-responsive">
+            <table class="table table-sm" id="listPenjualan">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tanggal</th>
+                  <th>Pelanggan</th>
+                  <th>Item</th>
+                  <th>Total</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAS HARIAN -->
+      <section id="page-kasharian" class="page">
+        <div class="card p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <h5>Kas Harian</h5>
+              <div class="small-muted">
+                Rekap pemasukan & pengeluaran per hari
+              </div>
+            </div>
+            <div>
+              <input
+                type="date"
+                id="kasTanggal"
+                class="form-control form-control-sm"
+              />
+            </div>
+          </div>
+
+          <div id="kasSummary" class="mt-3"></div>
+          <div class="table-responsive mt-2">
+            <table class="table table-sm" id="tblKas">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tanggal</th>
+                  <th>Tipe</th>
+                  <th>Keterangan</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BIAYA -->
+      <section id="page-biaya" class="page">
+        <div class="card p-3 mb-3">
+          <h5>Biaya & Pengeluaran Lain</h5>
+          <form id="formBiaya" class="row g-2 align-items-end mt-3">
+            <div class="col-auto">
+              <input
+                type="date"
+                id="biayaTanggal"
+                class="form-control"
+                required
+              />
+            </div>
+            <div class="col">
+              <input
+                id="biayaKeterangan"
+                class="form-control"
+                placeholder="Keterangan (gaji, tarik tunai, dsb)"
+                required
+              />
+            </div>
+            <div class="col-auto">
+              <input
+                type="number"
+                id="biayaNominal"
+                class="form-control"
+                placeholder="Nominal"
+                required
+              />
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-success">Tambah</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card p-3">
+          <h5>Daftar Biaya</h5>
+          <div class="table-responsive">
+            <table class="table table-sm" id="tblBiaya">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Tanggal</th>
+                  <th>Keterangan</th>
+                  <th>Nominal</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="page-laporan" class="page">
+        <div class="card p-3 mb-3">
+          <h5>Laporan / Rekapan</h5>
+          <div class="row g-2 align-items-end mt-3">
+            <div class="col-auto">
+              <label class="form-label small">Dari</label
+              ><input type="date" id="lapFrom" class="form-control" />
+            </div>
+            <div class="col-auto">
+              <label class="form-label small">Sampai</label
+              ><input type="date" id="lapTo" class="form-control" />
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-primary" id="btnGenerateReport">
+                Generate
+              </button>
+            </div>
+            <div class="col-auto">
+              <button class="btn btn-secondary" id="btnExportReportExcel">
+                Export Excel
+              </button>
+            </div>
+          </div>
+
+          <div id="lapResult" class="mt-3"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- modal transaksi (view/edit + export) -->
+    <div class="modal fade" id="modalTx" tabindex="-1">
+      <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 id="modalTitle" class="modal-title">Detail Transaksi</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-2 mb-2">
+              <div class="col-auto">
+                <label class="form-label small">Tanggal</label
+                ><input id="modalTanggal" type="date" class="form-control" />
+              </div>
+              <div class="col">
+                <label class="form-label small" id="modalPartyLabel"
+                  >Pihak</label
+                ><input id="modalParty" class="form-control" />
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm" id="modalItems">
+                <thead class="table-light">
+                  <tr>
+                    <th>Nama</th>
+                    <th>Jumlah</th>
+                    <th>Satuan</th>
+                    <th>Harga</th>
+                    <th>Total</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="4" class="text-end"><strong>Total</strong></td>
+                    <td id="modalTotal">Rp 0</td>
+                    <td></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnExportPdfModal" class="btn btn-outline-primary">
+              Unduh PDF Nota
+            </button>
+            <button id="btnDeleteModal" class="btn btn-danger">Hapus</button>
+            <button class="btn btn-secondary" data-bs-dismiss="modal">
+              Tutup
+            </button>
+            <button id="btnSaveModal" class="btn btn-success">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>© CV KAWUNG ARENGA MAJALENGKA — Sistem Lokal</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /* ============================
+   Helpers & storage
+   ============================ */
+      const KEYS = {
+        CFG: "app_cfg_v1",
+        MASTER: "app_master_v1",
+        PEMBELIAN: "app_pembelian_v1",
+        PENJUALAN: "app_penjualan_v1",
+        BIAYA: "app_biaya_v1",
+      };
+      function load(k) {
+        try {
+          return JSON.parse(localStorage.getItem(k)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function save(k, v) {
+        localStorage.setItem(k, JSON.stringify(v));
+      }
+      function loadObj(k) {
+        try {
+          return JSON.parse(localStorage.getItem(k)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveObj(k, o) {
+        localStorage.setItem(k, JSON.stringify(o));
+      }
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      }
+      function toIDR(n) {
+        return "Rp " + (Number(n) || 0).toLocaleString("id-ID");
+      }
+      function fmtDate(iso) {
+        if (!iso) return "";
+        const [y, m, d] = iso.split("-");
+        return `${d}-${m}-${y}`;
+      }
+      function escapeHtml(s) {
+        return String(s || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      /* ============================
+   App state
+   ============================ */
+      let cfg = loadObj(KEYS.CFG);
+      if (!cfg.name) cfg.name = "CV KAWUNG ARENGA MAJALENGKA";
+      let master = load(KEYS.MASTER);
+      let pembelian = load(KEYS.PEMBELIAN);
+      let penjualan = load(KEYS.PENJUALAN);
+      let biaya = load(KEYS.BIAYA);
+
+      /* ============================
+   Page management (SPA)
+   ============================ */
+      const pages = document.querySelectorAll(".page");
+      function showPage(name) {
+        pages.forEach((p) => {
+          p.classList.remove("active");
+        });
+        const el = document.getElementById("page-" + name);
+        if (el) el.classList.add("active");
+        // refresh content when page shown
+        refreshAll();
+      }
+      document.querySelectorAll("[data-page]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const page = a.dataset.page;
+          showPage(page);
+          // set active class on navbar
+          document
+            .querySelectorAll("[data-page]")
+            .forEach((x) => x.classList.remove("active"));
+          document
+            .querySelectorAll(`[data-page="${page}"]`)
+            .forEach((x) => x.classList.add("active"));
+        });
+      });
+
+      /* ============================
+   Render master (stok) with delegation safe-binding
+   ============================ */
+      function renderMaster() {
+        const tbody = document.querySelector("#tblMaster tbody");
+        tbody.innerHTML =
+          master
+            .map(
+              (m, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td>${m.sku || "-"}</td>
+      <td>${escapeHtml(m.name)}</td>
+      <td>${escapeHtml(m.unit || "pcs")}</td>
+      <td>${m.stock || 0}</td>
+      <td>${m.buy ? toIDR(m.buy) : "-"}</td>
+      <td>${m.sell ? toIDR(m.sell) : "-"}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-secondary btn-edit" data-id="${
+          m.id
+        }">Edit</button>
+        <button class="btn btn-sm btn-danger btn-delete" data-id="${
+          m.id
+        }">Hapus</button>
+      </td>
+    </tr>`
+            )
+            .join("") ||
+          '<tr><td colspan="8" class="small-muted">Belum ada master barang</td></tr>';
+        // event delegation for edit/delete buttons
+        tbody
+          .querySelectorAll(".btn-edit")
+          .forEach((b) =>
+            b.addEventListener("click", () => editMaster(b.dataset.id))
+          );
+        tbody
+          .querySelectorAll(".btn-delete")
+          .forEach((b) =>
+            b.addEventListener("click", () => deleteMaster(b.dataset.id))
+          );
+        populateMasterSelects();
+      }
+
+      /* Add/Edit/Delete master */
+      document.getElementById("btnAddMaster").addEventListener("click", () => {
+        const id = uid();
+        master.push({
+          id,
+          sku: "SKU-" + id.slice(-6).toUpperCase(),
+          name: "Nama Barang",
+          unit: "pcs",
+          stock: 0,
+          buy: 0,
+          sell: 0,
+        });
+        save(KEYS.MASTER, master);
+        renderMaster();
+        alert("Master barang baru ditambahkan. Klik Edit untuk mengubah.");
+      });
+      function editMaster(id) {
+        const m = master.find((x) => x.id === id);
+        if (!m) return;
+        const name = prompt("Nama barang", m.name);
+        if (name === null) return;
+        const sku = prompt("SKU", m.sku || "") || m.sku;
+        const unit = prompt("Satuan", m.unit || "pcs") || m.unit;
+        const stock = Number(prompt("Stok awal", m.stock || 0) || 0);
+        const buy = Number(prompt("Harga Beli", m.buy || 0) || 0);
+        const sell = Number(prompt("Harga Jual", m.sell || 0) || 0);
+        m.name = name;
+        m.sku = sku;
+        m.unit = unit;
+        m.stock = stock;
+        m.buy = buy;
+        m.sell = sell;
+        save(KEYS.MASTER, master);
+        renderMaster();
+        refreshAll();
+      }
+      function deleteMaster(id) {
+        if (!confirm("Hapus master barang?")) return;
+        master = master.filter((x) => x.id !== id);
+        save(KEYS.MASTER, master);
+        renderMaster();
+        refreshAll();
+      }
+
+      /* populate selects */
+      function populateMasterSelects() {
+        document.querySelectorAll(".masterSelect").forEach((sel) => {
+          sel.innerHTML =
+            '<option value="">-- Pilih --</option>' +
+            master
+              .map(
+                (m) =>
+                  `<option value="${m.id}">${escapeHtml(m.name)} (${
+                    m.sku || "-"
+                  }) — Stok:${m.stock || 0}</option>`
+              )
+              .join("");
+        });
+        document.querySelectorAll(".masterSelector").forEach((s) => {
+          s.innerHTML =
+            '<option value="">-- Pilih --</option>' +
+            master
+              .map(
+                (m) =>
+                  `<option value="${m.id}">${escapeHtml(m.name)} (${
+                    m.sku || "-"
+                  })</option>`
+              )
+              .join("");
+        });
+      }
+
+      /* ============================
+   Dynamic rows for pembelian & penjualan
+   Use functions + delegation so newly added rows always work
+   ============================ */
+      function addRowTo(tableId) {
+        const tbody = document.querySelector("#" + tableId + " tbody");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+    <td><select class="form-select form-select-sm masterSelector"></select></td>
+    <td><input class="form-control form-control-sm nameManual" placeholder="Nama barang (opsional)"></td>
+    <td><input type="number" min="0" class="form-control form-control-sm qty" value="1"></td>
+    <td><input class="form-control form-control-sm unit" placeholder="pcs"></td>
+    <td><input type="number" min="0" class="form-control form-control-sm price" value="0"></td>
+    <td><input class="form-control form-control-sm total" readonly></td>
+    <td><button class="btn btn-sm btn-danger btn-remove">Hapus</button></td>
+  `;
+        tbody.appendChild(tr);
+        populateMasterSelects();
+        // attach events for this row
+        const sel = tr.querySelector(".masterSelector");
+        sel.addEventListener("change", () => {
+          const id = sel.value;
+          const m = master.find((mm) => mm.id === id);
+          if (m) {
+            tr.querySelector(".nameManual").value = m.name;
+            tr.querySelector(".price").value = m.buy || 0;
+            tr.querySelector(".unit").value = m.unit || "";
+            recalcRow(tr);
+          }
+        });
+        tr.querySelector(".qty").addEventListener("input", () => recalcRow(tr));
+        tr.querySelector(".price").addEventListener("input", () =>
+          recalcRow(tr)
+        );
+        tr.querySelector(".btn-remove").addEventListener("click", () => {
+          tr.remove();
+          recalcTotalsForTable(tableId);
+        });
+        recalcRow(tr);
+      }
+      document
+        .getElementById("btnAddPembelianRow")
+        .addEventListener("click", () => addRowTo("pembelianInput"));
+      document
+        .getElementById("btnAddPenjualanRow")
+        .addEventListener("click", () => addRowTo("penjualanInput"));
+
+      function recalcRow(tr) {
+        const q = Number(tr.querySelector(".qty").value) || 0;
+        const p = Number(tr.querySelector(".price").value) || 0;
+        tr.querySelector(".total").value = q * p;
+        const tableId = tr.closest("table").id;
+        recalcTotalsForTable(tableId);
+      }
+      function recalcTotalsForTable(tableId) {
+        const isPembelian = tableId === "pembelianInput";
+        let sum = 0;
+        document
+          .querySelectorAll("#" + tableId + " tbody tr")
+          .forEach(
+            (r) => (sum += Number(r.querySelector(".total").value) || 0)
+          );
+        if (isPembelian)
+          document.getElementById("pembelianTotal").textContent = toIDR(sum);
+        else document.getElementById("penjualanTotal").textContent = toIDR(sum);
+      }
+      /* reset handlers */
+      document
+        .getElementById("btnResetPembelian")
+        .addEventListener("click", () => {
+          document.querySelector("#pembelianInput tbody").innerHTML = "";
+          document.getElementById("pembelianTanggal").value = "";
+          document.getElementById("pembelianSupplier").value = "";
+          addRowTo("pembelianInput");
+          recalcTotalsForTable("pembelianInput");
+        });
+      document
+        .getElementById("btnResetPenjualan")
+        .addEventListener("click", () => {
+          document.querySelector("#penjualanInput tbody").innerHTML = "";
+          document.getElementById("penjualanTanggal").value = "";
+          document.getElementById("penjualanPelanggan").value = "";
+          addRowTo("penjualanInput");
+          recalcTotalsForTable("penjualanInput");
+        });
+      if (document.querySelectorAll("#pembelianInput tbody tr").length === 0)
+        addRowTo("pembelianInput");
+      if (document.querySelectorAll("#penjualanInput tbody tr").length === 0)
+        addRowTo("penjualanInput");
+
+      /* ============================
+   Collect items & save pembelian/penjualan
+   ============================ */
+      function collectItemsFrom(tableId) {
+        const items = [];
+        document.querySelectorAll("#" + tableId + " tbody tr").forEach((tr) => {
+          const masterId = tr.querySelector(".masterSelector").value || null;
+          const name =
+            tr.querySelector(".nameManual").value.trim() ||
+            (masterId
+              ? (master.find((m) => m.id === masterId) || {}).name
+              : "");
+          const jumlah = Number(tr.querySelector(".qty").value) || 0;
+          const satuan = tr.querySelector(".unit").value.trim() || "";
+          const harga = Number(tr.querySelector(".price").value) || 0;
+          const total = Number(tr.querySelector(".total").value) || 0;
+          if (!name) return;
+          items.push({
+            id: uid(),
+            masterId,
+            name,
+            jumlah,
+            satuan,
+            harga,
+            total,
+          });
+        });
+        return items;
+      }
+
+      /* save pembelian */
+      document
+        .getElementById("btnSavePembelian")
+        .addEventListener("click", () => {
+          const tgl = document.getElementById("pembelianTanggal").value;
+          const party = document
+            .getElementById("pembelianSupplier")
+            .value.trim();
+          if (!tgl) return alert("Isi tanggal pembelian");
+          const items = collectItemsFrom("pembelianInput");
+          if (!items.length) return alert("Belum ada item");
+          const total = items.reduce((a, b) => a + b.total, 0);
+          const tx = { id: uid(), tanggal: tgl, party, items, total };
+          pembelian.push(tx);
+          save(KEYS.PEMBELIAN, pembelian);
+          // update stok (add)
+          items.forEach((it) => {
+            if (it.masterId) {
+              const m = master.find((mm) => mm.id === it.masterId);
+              if (m) {
+                m.stock = (Number(m.stock) || 0) + Number(it.jumlah);
+              }
+            }
+          });
+          save(KEYS.MASTER, master);
+          // reset input
+          document.querySelector("#pembelianInput tbody").innerHTML = "";
+          document.getElementById("pembelianTanggal").value = "";
+          document.getElementById("pembelianSupplier").value = "";
+          addRowTo("pembelianInput");
+          renderMaster();
+          refreshAll();
+          alert("Pembelian tersimpan.");
+        });
+
+      /* save penjualan */
+      document
+        .getElementById("btnSavePenjualan")
+        .addEventListener("click", () => {
+          const tgl = document.getElementById("penjualanTanggal").value;
+          const party = document
+            .getElementById("penjualanPelanggan")
+            .value.trim();
+          if (!tgl) return alert("Isi tanggal penjualan");
+          const items = collectItemsFrom("penjualanInput");
+          if (!items.length) return alert("Belum ada item");
+          const total = items.reduce((a, b) => a + b.total, 0);
+          const tx = { id: uid(), tanggal: tgl, party, items, total };
+          penjualan.push(tx);
+          save(KEYS.PENJUALAN, penjualan);
+          // update stok (subtract)
+          items.forEach((it) => {
+            if (it.masterId) {
+              const m = master.find((mm) => mm.id === it.masterId);
+              if (m) {
+                m.stock = (Number(m.stock) || 0) - Number(it.jumlah);
+              }
+            }
+          });
+          save(KEYS.MASTER, master);
+          // reset input
+          document.querySelector("#penjualanInput tbody").innerHTML = "";
+          document.getElementById("penjualanTanggal").value = "";
+          document.getElementById("penjualanPelanggan").value = "";
+          addRowTo("penjualanInput");
+          renderMaster();
+          refreshAll();
+          // open modal so user can export PDF
+          openModalTx("penjualan", tx.id, false, true);
+        });
+
+      /* ============================
+   Render lists & delete tx
+   ============================ */
+      function renderLists() {
+        const tbodyP = document.querySelector("#listPembelian tbody");
+        tbodyP.innerHTML =
+          pembelian
+            .map(
+              (t, i) => `
+    <tr>
+      <td>${i + 1}</td><td>${fmtDate(t.tanggal)}</td><td>${escapeHtml(
+                t.party || "-"
+              )}</td><td>${t.items.length}</td><td>${toIDR(t.total)}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary btn-view" data-type="pembelian" data-id="${
+          t.id
+        }">Lihat</button>
+        <button class="btn btn-sm btn-outline-secondary btn-editx" data-type="pembelian" data-id="${
+          t.id
+        }">Edit</button>
+        <button class="btn btn-sm btn-danger btn-del" data-type="pembelian" data-id="${
+          t.id
+        }">Hapus</button>
+      </td>
+    </tr>`
+            )
+            .join("") ||
+          '<tr><td colspan="6" class="small-muted">Belum ada pembelian</td></tr>';
+
+        const tbodyS = document.querySelector("#listPenjualan tbody");
+        tbodyS.innerHTML =
+          penjualan
+            .map(
+              (t, i) => `
+    <tr>
+      <td>${i + 1}</td><td>${fmtDate(t.tanggal)}</td><td>${escapeHtml(
+                t.party || "-"
+              )}</td><td>${t.items.length}</td><td>${toIDR(t.total)}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-primary btn-view" data-type="penjualan" data-id="${
+          t.id
+        }">Lihat</button>
+        <button class="btn btn-sm btn-outline-secondary btn-editx" data-type="penjualan" data-id="${
+          t.id
+        }">Edit</button>
+        <button class="btn btn-sm btn-danger btn-del" data-type="penjualan" data-id="${
+          t.id
+        }">Hapus</button>
+      </td>
+    </tr>`
+            )
+            .join("") ||
+          '<tr><td colspan="6" class="small-muted">Belum ada penjualan</td></tr>';
+
+        // attach events
+        document
+          .querySelectorAll(".btn-view")
+          .forEach((b) =>
+            b.addEventListener("click", () =>
+              openModalTx(b.dataset.type, b.dataset.id, false)
+            )
+          );
+        document
+          .querySelectorAll(".btn-editx")
+          .forEach((b) =>
+            b.addEventListener("click", () =>
+              openModalTx(b.dataset.type, b.dataset.id, true)
+            )
+          );
+        document
+          .querySelectorAll(".btn-del")
+          .forEach((b) =>
+            b.addEventListener("click", () =>
+              deleteTx(b.dataset.type, b.dataset.id)
+            )
+          );
+      }
+      function deleteTx(type, id) {
+        if (!confirm("Hapus transaksi?")) return;
+        if (type === "pembelian") {
+          pembelian = pembelian.filter((x) => x.id !== id);
+          save(KEYS.PEMBELIAN, pembelian);
+        } else {
+          penjualan = penjualan.filter((x) => x.id !== id);
+          save(KEYS.PENJUALAN, penjualan);
+        }
+        refreshAll();
+      }
+
+      /* ============================
+   Modal Tx (view/edit/export)
+   ============================ */
+      const bsModal = new bootstrap.Modal(document.getElementById("modalTx"));
+      let modalState = { type: null, id: null, editable: false };
+
+      function openModalTx(
+        type,
+        id,
+        editable = false,
+        openImmediately = false
+      ) {
+        modalState = { type, id, editable };
+        const tx =
+          type === "pembelian"
+            ? pembelian.find((x) => x.id === id)
+            : penjualan.find((x) => x.id === id);
+        if (!tx) return alert("Transaksi tidak ditemukan");
+        document.getElementById("modalTitle").textContent =
+          (editable ? "Edit " : "Lihat ") +
+          (type === "pembelian" ? "Pembelian" : "Penjualan");
+        document.getElementById("modalTanggal").value = tx.tanggal;
+        document.getElementById("modalTanggal").disabled = !editable;
+        document.getElementById("modalParty").value = tx.party || "";
+        document.getElementById("modalParty").disabled = !editable;
+        const tbody = document.querySelector("#modalItems tbody");
+        tbody.innerHTML = tx.items
+          .map(
+            (it) => `
+    <tr data-itemid="${it.id}">
+      <td><input class="form-control form-control-sm" value="${escapeHtml(
+        it.name
+      )}" ${editable ? "" : "readonly"}></td>
+      <td><input type="number" class="form-control form-control-sm" value="${
+        it.jumlah
+      }" ${editable ? "" : "readonly"}></td>
+      <td><input class="form-control form-control-sm" value="${escapeHtml(
+        it.satuan || ""
+      )}" ${editable ? "" : "readonly"}></td>
+      <td><input type="number" class="form-control form-control-sm" value="${
+        it.harga
+      }" ${editable ? "" : "readonly"}></td>
+      <td><input class="form-control form-control-sm" value="${
+        it.total
+      }" readonly></td>
+      <td>${
+        editable
+          ? '<button class="btn btn-sm btn-danger btn-modal-remove">Hapus</button>'
+          : ""
+      }</td>
+    </tr>`
+          )
+          .join("");
+        document.getElementById("modalTotal").textContent = toIDR(tx.total);
+        document.getElementById("btnSaveModal").style.display = editable
+          ? "inline-block"
+          : "none";
+        document.getElementById("btnDeleteModal").style.display = editable
+          ? "inline-block"
+          : "none";
+        document.getElementById("btnExportPdfModal").style.display =
+          "inline-block";
+
+        if (editable) {
+          document.querySelectorAll(".btn-modal-remove").forEach((b) =>
+            b.addEventListener("click", (ev) => {
+              ev.target.closest("tr").remove();
+              recalcModalTotal();
+            })
+          );
+          document
+            .querySelectorAll("#modalItems input[type=number]")
+            .forEach((inp) => inp.addEventListener("input", recalcModalTotal));
+          document
+            .querySelectorAll("#modalItems input[type=text]")
+            .forEach((inp) => inp.addEventListener("input", recalcModalTotal));
+        }
+        bsModal.show();
+        if (openImmediately) {
+          // short delay before allowing user to export if they want
+          setTimeout(() => {}, 180);
+        }
+      }
+      function recalcModalTotal() {
+        let sum = 0;
+        document.querySelectorAll("#modalItems tbody tr").forEach((tr) => {
+          const cols = tr.querySelectorAll("input");
+          if (cols.length >= 5) {
+            cols[4].value =
+              (Number(cols[1].value) || 0) * (Number(cols[3].value) || 0);
+            sum += Number(cols[4].value) || 0;
+          }
+        });
+        document.getElementById("modalTotal").textContent = toIDR(sum);
+      }
+      document.getElementById("btnSaveModal").addEventListener("click", () => {
+        if (!modalState.type || !modalState.id) return;
+        const date = document.getElementById("modalTanggal").value;
+        if (!date) return alert("Isi tanggal");
+        const party = document.getElementById("modalParty").value.trim();
+        const items = [];
+        document.querySelectorAll("#modalItems tbody tr").forEach((tr) => {
+          const inputs = tr.querySelectorAll("input");
+          if (!inputs[0].value) return;
+          items.push({
+            id: tr.dataset.itemid || uid(),
+            name: inputs[0].value,
+            jumlah: Number(inputs[1].value) || 0,
+            satuan: inputs[2].value || "",
+            harga: Number(inputs[3].value) || 0,
+            total: Number(inputs[4].value) || 0,
+          });
+        });
+        const total = items.reduce((a, b) => a + b.total, 0);
+        if (modalState.type === "pembelian") {
+          const idx = pembelian.findIndex((x) => x.id === modalState.id);
+          if (idx >= 0) {
+            pembelian[idx].tanggal = date;
+            pembelian[idx].party = party;
+            pembelian[idx].items = items;
+            pembelian[idx].total = total;
+            save(KEYS.PEMBELIAN, pembelian);
+          }
+        } else {
+          const idx = penjualan.findIndex((x) => x.id === modalState.id);
+          if (idx >= 0) {
+            penjualan[idx].tanggal = date;
+            penjualan[idx].party = party;
+            penjualan[idx].items = items;
+            penjualan[idx].total = total;
+            save(KEYS.PENJUALAN, penjualan);
+          }
+        }
+        bsModal.hide();
+        refreshAll();
+        alert("Perubahan disimpan.");
+      });
+      document
+        .getElementById("btnDeleteModal")
+        .addEventListener("click", () => {
+          if (!modalState.type || !modalState.id) return;
+          if (!confirm("Hapus transaksi ini?")) return;
+          deleteTx(modalState.type, modalState.id);
+          bsModal.hide();
+        });
+      document
+        .getElementById("btnExportPdfModal")
+        .addEventListener("click", async () => {
+          if (!modalState.type || !modalState.id)
+            return alert("Pilih transaksi");
+          const tx =
+            modalState.type === "pembelian"
+              ? pembelian.find((x) => x.id === modalState.id)
+              : penjualan.find((x) => x.id === modalState.id);
+          if (!tx) return alert("Transaksi tidak ditemukan");
+          const html = buildNotaHTML(tx, modalState.type === "pembelian");
+          await exportHtmlToPdf(html, `nota_${tx.id}.pdf`);
+        });
+
+      /* ============================
+   Nota builder & export
+   ============================ */
+      function buildNotaHTML(tx, isPembelian = false) {
+        const comp = cfg || {};
+        const logo = comp.logo || "";
+        const partyLabel = isPembelian ? "Supplier" : "Pembeli";
+        const header = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div style="max-width:60%">
+        <div style="font-weight:700;font-size:18px">${escapeHtml(
+          comp.name || "CV KAWUNG ARENGA MAJALENGKA"
+        )}</div>
+        <div style="font-size:12px;margin-top:6px">${escapeHtml(
+          comp.address || ""
+        )}</div>
+        <div style="font-size:12px;margin-top:6px">Email: ${escapeHtml(
+          comp.email || ""
+        )} | HP: ${escapeHtml(comp.phone || "")}</div>
+        <div style="font-size:12px;margin-top:6px">Rek: ${escapeHtml(
+          comp.bank || ""
+        )}</div>
+      </div>
+      <div style="text-align:right">
+        ${
+          logo
+            ? `<img src="${logo}" class="nota-logo" />`
+            : `<div class="nota-logo" style="display:flex;align-items:center;justify-content:center">Logo</div>`
+        }
+        <div style="margin-top:8px"><span style="background:${getComputedStyle(
+          document.documentElement
+        ).getPropertyValue(
+          "--brand"
+        )};color:#fff;padding:6px 12px;font-weight:700">INVOICE</span></div>
+      </div>
+    </div>
+  `;
+        const rows = tx.items
+          .map(
+            (it, idx) => `
+    <tr>
+      <td style="border:1px solid #bbb;padding:6px;text-align:center">${
+        idx + 1
+      }</td>
+      <td style="border:1px solid #bbb;padding:6px">${escapeHtml(it.name)}</td>
+      <td style="border:1px solid #bbb;padding:6px;text-align:center">${
+        it.jumlah
+      } ${escapeHtml(it.satuan || "")}</td>
+      <td style="border:1px solid #bbb;padding:6px;text-align:right">${toIDR(
+        it.harga
+      )}</td>
+      <td style="border:1px solid #bbb;padding:6px;text-align:right">${toIDR(
+        it.total
+      )}</td>
+    </tr>
+  `
+          )
+          .join("");
+        return `
+    <div class="nota-print">
+      ${header}
+      <div style="display:flex;justify-content:space-between;margin-top:12px">
+        <div><strong>${partyLabel}:</strong> ${escapeHtml(
+          tx.party || "-"
+        )}</div>
+        <div style="text-align:right"><div>Tanggal: ${fmtDate(
+          tx.tanggal
+        )}</div><div>No: ${tx.id}</div></div>
+      </div>
+      <table width="100%" style="border-collapse:collapse;margin-top:10px">
+        <thead><tr><th style="border:1px solid #bbb;padding:6px;width:40px">No</th><th style="border:1px solid #bbb;padding:6px">Nama Barang</th><th style="border:1px solid #bbb;padding:6px;width:120px">Qty</th><th style="border:1px solid #bbb;padding:6px;width:140px">Harga</th><th style="border:1px solid #bbb;padding:6px;width:160px">Jumlah</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px">
+        <table style="width:320px;border-collapse:collapse">
+          <tr><td style="padding:6px;border:1px solid #ddd">Subtotal</td><td style="padding:6px;border:1px solid #ddd;text-align:right">${toIDR(
+            tx.total
+          )}</td></tr>
+          <tr><td style="padding:6px;border:1px solid #ddd">Total</td><td style="padding:6px;border:1px solid #ddd;text-align:right">${toIDR(
+            tx.total
+          )}</td></tr>
+        </table>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px">
+        <div style="width:45%"><strong>Pembayaran via:</strong><div style="font-size:13px">${escapeHtml(
+          comp.bank || ""
+        )}</div></div>
+        <div style="width:45%;text-align:center"><div>Hormat kami,</div><div style="height:60px"></div><div style="border-top:1px solid #ccc;padding-top:6px">${escapeHtml(
+          comp.name || ""
+        )}</div></div>
+      </div>
+    </div>
+  `;
+      }
+      async function exportHtmlToPdf(htmlContent, filename = "nota.pdf") {
+        const wrapper = document.createElement("div");
+        wrapper.style.position = "fixed";
+        wrapper.style.left = "-9999px";
+        wrapper.innerHTML = htmlContent;
+        document.body.appendChild(wrapper);
+        const opt = {
+          margin: 10,
+          filename,
+          image: { type: "jpeg", quality: 0.95 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        };
+        try {
+          await html2pdf().set(opt).from(wrapper).save();
+        } catch (e) {
+          alert("Gagal ekspor PDF: " + e);
+        }
+        document.body.removeChild(wrapper);
+      }
+
+      /* ============================
+   Biaya (pengeluaran lain)
+   ============================ */
+      document.getElementById("formBiaya").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const tgl = document.getElementById("biayaTanggal").value;
+        const ket = document.getElementById("biayaKeterangan").value.trim();
+        const nom = Number(document.getElementById("biayaNominal").value) || 0;
+        if (!tgl || !ket || !nom) return alert("Lengkapi data biaya");
+        biaya.push({ id: uid(), tanggal: tgl, keterangan: ket, total: nom });
+        save(KEYS.BIAYA, biaya);
+        e.target.reset();
+        refreshAll();
+        alert("Biaya tersimpan.");
+      });
+      function renderBiaya() {
+        const tb = document.querySelector("#tblBiaya tbody");
+        tb.innerHTML =
+          biaya
+            .map(
+              (b, i) =>
+                `<tr><td>${i + 1}</td><td>${fmtDate(
+                  b.tanggal
+                )}</td><td>${escapeHtml(b.keterangan)}</td><td>${toIDR(
+                  b.total
+                )}</td><td><button class="btn btn-sm btn-danger btn-delb" data-id="${
+                  b.id
+                }">Hapus</button></td></tr>`
+            )
+            .join("") ||
+          '<tr><td colspan="5" class="small-muted">Belum ada biaya</td></tr>';
+        tb.querySelectorAll(".btn-delb").forEach((b) =>
+          b.addEventListener("click", () => {
+            if (!confirm("Hapus biaya?")) return;
+            biaya = biaya.filter((x) => x.id !== b.dataset.id);
+            save(KEYS.BIAYA, biaya);
+            refreshAll();
+          })
+        );
+      }
+
+      /* ============================
+   Export Excel helpers
+   ============================ */
+      document
+        .getElementById("btnExportMaster")
+        .addEventListener("click", () => {
+          const wb = XLSX.utils.book_new();
+          if (master.length)
+            XLSX.utils.book_append_sheet(
+              wb,
+              XLSX.utils.json_to_sheet(
+                master.map((m) => ({
+                  SKU: m.sku,
+                  Nama: m.name,
+                  Satuan: m.unit,
+                  Stok: m.stock,
+                  HargaBeli: m.buy,
+                  HargaJual: m.sell,
+                }))
+              ),
+              "master"
+            );
+          XLSX.writeFile(
+            wb,
+            `master_${new Date().toISOString().slice(0, 10)}.xlsx`
+          );
+        });
+      document
+        .getElementById("btnExportReportExcel")
+        .addEventListener("click", () => {
+          const from = document.getElementById("lapFrom").value;
+          const to = document.getElementById("lapTo").value;
+          if (!from || !to)
+            return alert("Generate laporan dulu (pilih rentang tanggal)");
+          const pen = penjualan.filter(
+            (t) => t.tanggal >= from && t.tanggal <= to
+          );
+          const pem = pembelian.filter(
+            (t) => t.tanggal >= from && t.tanggal <= to
+          );
+          const bi = biaya.filter((t) => t.tanggal >= from && t.tanggal <= to);
+          const wb = XLSX.utils.book_new();
+          if (pen.length)
+            XLSX.utils.book_append_sheet(
+              wb,
+              XLSX.utils.json_to_sheet(
+                pen.map((t) => ({
+                  ID: t.id,
+                  Tanggal: t.tanggal,
+                  Pelanggan: t.party,
+                  ItemCount: t.items.length,
+                  Total: t.total,
+                }))
+              ),
+              "penjualan"
+            );
+          if (pem.length)
+            XLSX.utils.book_append_sheet(
+              wb,
+              XLSX.utils.json_to_sheet(
+                pem.map((t) => ({
+                  ID: t.id,
+                  Tanggal: t.tanggal,
+                  Supplier: t.party,
+                  ItemCount: t.items.length,
+                  Total: t.total,
+                }))
+              ),
+              "pembelian"
+            );
+          if (bi.length)
+            XLSX.utils.book_append_sheet(
+              wb,
+              XLSX.utils.json_to_sheet(
+                bi.map((t) => ({
+                  ID: t.id,
+                  Tanggal: t.tanggal,
+                  Keterangan: t.keterangan,
+                  Total: t.total,
+                }))
+              ),
+              "biaya"
+            );
+          XLSX.writeFile(wb, `laporan_${from}_to_${to}.xlsx`);
+        });
+
+      /* ============================
+   Dashboard calculations & kas & laporan
+   ============================ */
+      function recalcDashboard() {
+        const pemasukan = penjualan.reduce((a, b) => a + b.total, 0);
+        const pembelianTotal = pembelian.reduce((a, b) => a + b.total, 0);
+        const biayaTotal = biaya.reduce((a, b) => a + b.total, 0);
+        const pengeluaran = pembelianTotal + biayaTotal;
+        const saldo = pemasukan - pengeluaran;
+        const stokTotal = master.reduce(
+          (a, b) => a + (Number(b.stock) || 0),
+          0
+        );
+        document.getElementById("dashPemasukan").textContent = toIDR(pemasukan);
+        document.getElementById("dashPengeluaran").textContent =
+          toIDR(pengeluaran);
+        document.getElementById("dashSaldo").textContent = toIDR(saldo);
+        document.getElementById("dashStok").textContent = stokTotal;
+      }
+      function renderMiniLists() {
+        document.getElementById("miniPenjualan").innerHTML =
+          penjualan
+            .slice(-5)
+            .reverse()
+            .map(
+              (t) =>
+                `${fmtDate(t.tanggal)} — ${escapeHtml(t.party || "-")} — ${
+                  t.items.length
+                } item — ${toIDR(t.total)}`
+            )
+            .join("<br>") || "Belum ada";
+        document.getElementById("miniPembelian").innerHTML =
+          pembelian
+            .slice(-5)
+            .reverse()
+            .map(
+              (t) =>
+                `${fmtDate(t.tanggal)} — ${escapeHtml(t.party || "-")} — ${
+                  t.items.length
+                } item — ${toIDR(t.total)}`
+            )
+            .join("<br>") || "Belum ada";
+      }
+      function buildKasForDate(dateIso) {
+        const entries = [];
+        penjualan
+          .filter((t) => t.tanggal === dateIso)
+          .forEach((t) =>
+            entries.push({
+              tanggal: t.tanggal,
+              tipe: "Pemasukan",
+              keterangan: `Penjualan: ${t.party || "-"}`,
+              nominal: t.total,
+              ref: t.id,
+            })
+          );
+        pembelian
+          .filter((t) => t.tanggal === dateIso)
+          .forEach((t) =>
+            entries.push({
+              tanggal: t.tanggal,
+              tipe: "Pengeluaran",
+              keterangan: `Pembelian: ${t.party || "-"}`,
+              nominal: t.total,
+              ref: t.id,
+            })
+          );
+        biaya
+          .filter((b) => b.tanggal === dateIso)
+          .forEach((b) =>
+            entries.push({
+              tanggal: b.tanggal,
+              tipe: "Pengeluaran",
+              keterangan: b.keterangan,
+              nominal: b.total,
+              ref: b.id,
+            })
+          );
+        return entries;
+      }
+      function renderKasForDate(dateIso) {
+        const list = buildKasForDate(dateIso);
+        const tbody = document.querySelector("#tblKas tbody");
+        tbody.innerHTML =
+          list
+            .map(
+              (e, i) =>
+                `<tr><td>${i + 1}</td><td>${fmtDate(e.tanggal)}</td><td>${
+                  e.tipe
+                }</td><td>${escapeHtml(e.keterangan)}</td><td>${toIDR(
+                  e.nominal
+                )}</td></tr>`
+            )
+            .join("") ||
+          '<tr><td colspan="5" class="small-muted">Tidak ada transaksi</td></tr>';
+        const masuk = list
+          .filter((l) => l.tipe === "Pemasukan")
+          .reduce((a, b) => a + b.nominal, 0);
+        const keluar = list
+          .filter((l) => l.tipe === "Pengeluaran")
+          .reduce((a, b) => a + b.nominal, 0);
+        const akhir = masuk - keluar;
+        document.getElementById(
+          "kasSummary"
+        ).innerHTML = `<div class="row g-2"><div class="col-md-4"><div class="card p-2">Masuk: <strong>${toIDR(
+          masuk
+        )}</strong></div></div><div class="col-md-4"><div class="card p-2">Keluar: <strong>${toIDR(
+          keluar
+        )}</strong></div></div><div class="col-md-4"><div class="card p-2">Saldo Hari: <strong>${toIDR(
+          akhir
+        )}</strong></div></div></div>`;
+      }
+      document.getElementById("kasTanggal").addEventListener("change", () => {
+        const d = document.getElementById("kasTanggal").value;
+        if (!d) return;
+        renderKasForDate(d);
+      });
+
+      /* laporan generate */
+      document
+        .getElementById("btnGenerateReport")
+        .addEventListener("click", () => {
+          const from = document.getElementById("lapFrom").value;
+          const to = document.getElementById("lapTo").value;
+          if (!from || !to) return alert("Pilih rentang tanggal");
+          if (from > to)
+            return alert("Tanggal Dari tidak boleh lebih besar dari Sampai");
+          const pen = penjualan.filter(
+            (t) => t.tanggal >= from && t.tanggal <= to
+          );
+          const pem = pembelian.filter(
+            (t) => t.tanggal >= from && t.tanggal <= to
+          );
+          const bi = biaya.filter((t) => t.tanggal >= from && t.tanggal <= to);
+          const totalPen = pen.reduce((a, b) => a + b.total, 0);
+          const totalPem = pem.reduce((a, b) => a + b.total, 0);
+          const totalBi = bi.reduce((a, b) => a + b.total, 0);
+          const laba = totalPen - (totalPem + totalBi);
+          let html = `<div class="mb-2"><strong>Ringkasan</strong>: Penjualan ${toIDR(
+            totalPen
+          )} — Pembelian ${toIDR(totalPem)} — Biaya ${toIDR(
+            totalBi
+          )} — Laba ${toIDR(laba)}</div>`;
+          html += `<h6>Penjualan</h6><div class="table-responsive"><table class="table table-sm"><thead><tr><th>#</th><th>Tgl</th><th>Pelanggan</th><th>Item</th><th>Total</th></tr></thead><tbody>${
+            pen
+              .map(
+                (p, i) =>
+                  `<tr><td>${i + 1}</td><td>${fmtDate(
+                    p.tanggal
+                  )}</td><td>${escapeHtml(p.party || "-")}</td><td>${
+                    p.items.length
+                  }</td><td>${toIDR(p.total)}</td></tr>`
+              )
+              .join("") ||
+            '<tr><td colspan="5" class="small-muted">Tidak ada</td></tr>'
+          }</tbody></table></div>`;
+          html += `<h6>Pembelian</h6><div class="table-responsive"><table class="table table-sm"><thead><tr><th>#</th><th>Tgl</th><th>Supplier</th><th>Item</th><th>Total</th></tr></thead><tbody>${
+            pem
+              .map(
+                (p, i) =>
+                  `<tr><td>${i + 1}</td><td>${fmtDate(
+                    p.tanggal
+                  )}</td><td>${escapeHtml(p.party || "-")}</td><td>${
+                    p.items.length
+                  }</td><td>${toIDR(p.total)}</td></tr>`
+              )
+              .join("") ||
+            '<tr><td colspan="5" class="small-muted">Tidak ada</td></tr>'
+          }</tbody></table></div>`;
+          html += `<h6>Biaya</h6><div class="table-responsive"><table class="table table-sm"><thead><tr><th>#</th><th>Tgl</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody>${
+            bi
+              .map(
+                (b, i) =>
+                  `<tr><td>${i + 1}</td><td>${fmtDate(
+                    b.tanggal
+                  )}</td><td>${escapeHtml(b.keterangan)}</td><td>${toIDR(
+                    b.total
+                  )}</td></tr>`
+              )
+              .join("") ||
+            '<tr><td colspan="4" class="small-muted">Tidak ada</td></tr>'
+          }</tbody></table></div>`;
+          document.getElementById("lapResult").innerHTML = html;
+        });
+
+      /* ============================
+   Chart (last 7 days)
+   ============================ */
+      let chartInstance = null;
+      function updateChart() {
+        const labels = [];
+        const incomes = [];
+        const expenses = [];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          labels.push(fmtDate(iso));
+          incomes.push(
+            penjualan
+              .filter((t) => t.tanggal === iso)
+              .reduce((a, b) => a + b.total, 0)
+          );
+          expenses.push(
+            pembelian
+              .filter((t) => t.tanggal === iso)
+              .reduce((a, b) => a + b.total, 0) +
+              biaya
+                .filter((t) => t.tanggal === iso)
+                .reduce((a, b) => a + b.total, 0)
+          );
+        }
+        const ctx = document.getElementById("chartCash").getContext("2d");
+        if (chartInstance) chartInstance.destroy();
+        chartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              { label: "Pemasukan", data: incomes },
+              { label: "Pengeluaran", data: expenses },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { position: "top" } },
+            scales: { y: { beginAtZero: true } },
+          },
+        });
+      }
+
+      /* ============================
+   Refresh / init
+   ============================ */
+      function renderAll() {
+        renderMaster();
+        renderLists();
+        renderBiaya();
+        recalcDashboard();
+        renderMiniLists();
+        if (!document.getElementById("kasTanggal").value)
+          document.getElementById("kasTanggal").value = new Date()
+            .toISOString()
+            .slice(0, 10);
+        renderKasForDate(document.getElementById("kasTanggal").value);
+        updateChart();
+      }
+      function refreshAll() {
+        cfg = loadObj(KEYS.CFG) || cfg;
+        master = load(KEYS.MASTER);
+        pembelian = load(KEYS.PEMBELIAN);
+        penjualan = load(KEYS.PENJUALAN);
+        biaya = load(KEYS.BIAYA);
+        renderAll();
+      }
+      refreshAll();
+
+      /* ============================
+   Theme toggle
+   ============================ */
+      document.getElementById("toggleTheme").addEventListener("change", (e) => {
+        const theme = e.target.checked ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.body.setAttribute("data-theme", theme);
+      });
+
+      /* expose a few helpers for debugging/inline usage */
+      window.openModalTx = openModalTx;
+      window.editMaster = editMaster;
+      window.deleteMaster = deleteMaster;
+      window.deleteTx = deleteTx;
+    </script>
+  </body>
+</html>

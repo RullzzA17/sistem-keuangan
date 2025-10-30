@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Invoice Penjualan</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      .invoice-box {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 20px 30px;
+        border: 2px solid #222;
+        background: #fff;
+      }
+      .header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .company-details {
+        font-size: 12px;
+      }
+      .logo {
+        width: 80px;
+        height: 80px;
+      }
+      .invoice-title {
+        background: #f9a34d;
+        color: #222;
+        padding: 6px 32px;
+        font-size: 18px;
+        font-weight: bold;
+        align-self: flex-start;
+        margin-top: 10px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #444;
+        padding: 4px 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f9a34d;
+        color: #222;
+        text-align: center;
+        font-weight: bold;
+      }
+      .right {
+        text-align: right;
+      }
+      .borderless {
+        border: none !important;
+      }
+      .payment-info {
+        margin: 20px 0 8px 0;
+        font-size: 13px;
+      }
+      .total-box {
+        float: right;
+        margin-top: 16px;
+        font-size: 15px;
+      }
+      .ttd-section {
+        margin-top: 64px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+      }
+      .ttd {
+        width: 34%;
+        text-align: center;
+      }
+      .logo-footer {
+        width: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-box">
+      <div class="header">
+        <div style="display: flex; align-items: flex-start; gap: 12px">
+          <img
+            src="https://i.ibb.co/RTGX41Y/logo-kawung.png"
+            class="logo"
+            alt="logo"
+          />
+          <div class="company-details">
+            <b>CV KAWUNG ARENGA MAJALENGKA</b><br />
+            Alamat : Jl. Raya Cikijing-Majalengka Blok Wates Rt002 <br />
+            Rw006 Desa Girimulya Kec. Banjaran Kab. Majalengka <br />
+            Email: cv.kawungarenga@gmail.com<br />
+            Hp: 083825396180
+          </div>
+        </div>
+        <div class="invoice-title">INVOICE</div>
+      </div>
+      <hr style="margin: 16px 0" />
+      <table
+        style="width: 100%; border: none; font-size: 13px; margin: 0 0 20px 0"
+      >
+        <tr>
+          <td class="borderless" style="width: 60%">
+            Kepada Yth : <b>SPPG GIRIMULYA</b><br />
+            Alamat : <span style="font-weight: normal">Blok Sidumampir</span
+            ><br />
+            Tanggal : <span style="font-weight: normal">22 Oktober 2025</span
+            ><br />
+            No. Invoice : <span style="font-weight: normal">003</span>
+          </td>
+        </tr>
+      </table>
+      <table>
+        <tr>
+          <th>No</th>
+          <th>Nama Barang</th>
+          <th>Qty</th>
+          <th>Satuan</th>
+          <th>Harga Satuan</th>
+          <th>Jumlah</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Beras</td>
+          <td class="right">180</td>
+          <td>Kg</td>
+          <td class="right">Rp 14.500</td>
+          <td class="right">2.610.000</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>ayam filet</td>
+          <td class="right">78</td>
+          <td>Kg</td>
+          <td class="right">Rp 60.000</td>
+          <td class="right">4.680.000</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Sajiiku Tepung Serbaguna</td>
+          <td class="right">29</td>
+          <td>Kg</td>
+          <td class="right">Rp 30.000</td>
+          <td class="right">870.000</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>tepung terigu</td>
+          <td class="right">5</td>
+          <td>Kg</td>
+          <td class="right">Rp 10.000</td>
+          <td class="right">50.000</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>tahu</td>
+          <td class="right">2050</td>
+          <td>Kg</td>
+          <td class="right">Rp 500</td>
+          <td class="right">1.025.000</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Mix Vegetable</td>
+          <td class="right">58</td>
+          <td>Karton</td>
+          <td class="right">Rp 30.000</td>
+          <td class="right">1.740.000</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Anggur</td>
+          <td class="right">56</td>
+          <td>Kg</td>
+          <td class="right">Rp 80.000</td>
+          <td class="right">4.480.000</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Minyak 15 Ml</td>
+          <td class="right">33</td>
+          <td>liter</td>
+          <td class="right">Rp 18.000</td>
+          <td class="right">594.000</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>Garam 1Gr</td>
+          <td class="right">8</td>
+          <td>Bungkus</td>
+          <td class="right">Rp 3.000</td>
+          <td class="right">24.000</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>Kaldu Jamur 1gr</td>
+          <td class="right">2</td>
+          <td>Kotak</td>
+          <td class="right">Rp 10.000</td>
+          <td class="right">20.000</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td>Bawang Merah 3 gr</td>
+          <td class="right">6</td>
+          <td>Kg</td>
+          <td class="right">Rp 35.000</td>
+          <td class="right">210.000</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td>Bawang Putih 3 gr</td>
+          <td class="right">6</td>
+          <td>Kg</td>
+          <td class="right">Rp 35.000</td>
+          <td class="right">210.000</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td>Saus Tomat 3 gr</td>
+          <td class="right">1850</td>
+          <td>Pcs</td>
+          <td class="right">Rp 250</td>
+          <td class="right">462.500</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td>kecap</td>
+          <td class="right">2</td>
+          <td>Kg</td>
+          <td class="right">Rp 20.000</td>
+          <td class="right">40.000</td>
+        </tr>
+        <tr>
+          <td>15</td>
+          <td>saus tiram</td>
+          <td class="right">5</td>
+          <td>Kg</td>
+          <td class="right">Rp 46.500</td>
+          <td class="right">232.500</td>
+        </tr>
+        <tr>
+          <td>16</td>
+          <td>Bawang daun</td>
+          <td class="right">2</td>
+          <td>Kg</td>
+          <td class="right">Rp 20.000</td>
+          <td class="right">40.000</td>
+        </tr>
+      </table>
+      <div class="payment-info">
+        <b>Pembayaran via transfer:</b><br />
+        Bank MANDIRI - 1340003185241 a.n. CV KAWUNG ARENGA MAJALENGKA
+      </div>
+      <div class="total-box">
+        <table style="font-size: 15px; border: none">
+          <tr>
+            <td style="border: none">Subtotal:</td>
+            <td style="border: none; font-weight: bold">Rp 17.478.000</td>
+          </tr>
+          <tr>
+            <td style="border: none">Total:</td>
+            <td style="border: none; font-weight: bold">Rp 17.478.000</td>
+          </tr>
+        </table>
+      </div>
+      <div style="clear: both"></div>
+      <div class="ttd-section">
+        <div class="ttd">
+          Diterbitkan oleh,<br /><br /><br />
+          <img
+            src="https://i.ibb.co/RTGX41Y/logo-kawung.png"
+            class="logo-footer"
+          /><br />
+          <span style="font-size: 11px">CV KAWUNG ARENGA MAJALENGKA</span>
+        </div>
+        <div class="ttd">
+          Diterima oleh,<br /><br /><br /><br /><br />
+          <span
+            style="
+              display: inline-block;
+              width: 120px;
+              border-bottom: 1px solid #333;
+            "
+          ></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
